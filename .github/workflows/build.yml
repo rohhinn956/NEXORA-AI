@@ -1,18 +1,16 @@
 
-name: Build NEXORA AI 0.3.0
+name: Build NEXORA AI 0.4.0
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -27,7 +25,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract NEXORA project
-        run: unzip -o NEXORA_AI_0.3.0_Redesign_Project.zip -d .
+        run: unzip -o NEXORA_AI_0.4.0_Foundation.zip -d .
 
       - name: Verify project
         run: |
@@ -41,6 +39,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NEXORA-AI-0.3.0-APK
+          name: NEXORA-AI-0.4.0-APK
           path: app/build/outputs/apk/debug/*.apk
           
