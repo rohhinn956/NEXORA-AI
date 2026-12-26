@@ -22,8 +22,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract NEXORA project
-        run: |
-          unzip NEXORA_AI_V3_UI_Project.zip
+        run: unzip -o NEXORA_AI_V3_UI_Project.zip
           cd NEXORA_AI_V3
 
       - name: Build APK
